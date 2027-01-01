@@ -331,6 +331,7 @@ async function refreshPrices(force = false) {
         g.initial = p.initial;
         g.discount = p.discount;
         g.currency = p.currency;
+        if (p.image) g.image = p.image;
         g.pricesFetchedAt = Date.now();
       }
     } catch {
