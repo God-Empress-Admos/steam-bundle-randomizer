@@ -1,41 +1,36 @@
 # Steam Bundle Randomizer
 
-Search the live Steam catalog, pick the games you like, and get random
-bundles whose **total price** fits a range you choose. Prices are live and
-shown in your selected region's currency.
+Live: https://steam-bundle-randomizer.god-empress-admos.workers.dev/
 
-Unofficial tool. Not affiliated with, endorsed by, or associated with Valve
-Corporation. Steam is a trademark of Valve Corporation.
+Search the live Steam catalog, pick games, and get random bundles whose
+total price fits a range you choose. Prices are live, in your selected
+region's currency.
+
+Unofficial tool. Not affiliated with, endorsed by, or associated with
+Valve Corporation. Steam is a trademark of Valve Corporation.
 
 ## Features
 
-- Live search across the Steam catalog, with prices per region
-- 60 regions and 36 currencies; pick one and everything follows
-- Bundle rules: minimum and maximum total, optional target total, optional
-  minimum and maximum game count
-- Random bundle generation with clear warnings when your settings conflict
-- Your game list is stored in your browser only, and can be exported to JSON
-  and imported back or shared
-- Refresh prices for your list at any time
+- Live search with per-region prices: 60 regions, 36 currencies
+- Bundles by total-price range, optional target total, optional game
+  count range
+- Clear warnings when your settings conflict
+- List stored in your browser only; export and import as JSON
 
 ## How it works
 
-- **Frontend:** plain HTML, CSS and JavaScript, no build step. Your game
-  list lives in your browser's localStorage.
-- **Proxy:** a small Worker in `worker.js` forwards requests to Steam and
-  adds the CORS headers browsers need:
-  - `/api/search`: Steam store search with prices in the requested region
-  - `/api/prices`: current prices for up to 20 app IDs
-- Both responses are briefly cached to be gentle on Steam.
+Plain HTML, CSS and JavaScript, no build step; the list lives in browser
+localStorage. A Worker (`worker.js`) forwards `/api/search` and
+`/api/prices` to Steam, returns JSON, caches briefly, and serves the
+static files, so one deployment hosts the site.
 
 ## Limits
 
-- Search shows up to 50 results per query; refine your term to find specific
-  titles. Results without a price are hidden automatically.
-- Games without a purchasable price are shown as "Not purchasable" and
-  excluded from bundles.
-- Prices can change at any time; use **Refresh prices** or reload the page.
+- Search returns up to 50 results per query; unpriced results are hidden
+- Games without a purchasable price show as "Not purchasable" and are
+  excluded from bundles
+- Prices change; use Refresh prices or reload the page
 
 ## License
 
-Released under the GNU GPL v3.0. See [LICENSE](LICENSE).
+GPL v3.0. See [LICENSE](LICENSE).
