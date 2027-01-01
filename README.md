@@ -20,11 +20,10 @@ Corporation. Steam is a trademark of Valve Corporation.
 
 ## How it works
 
-- **Frontend:** plain HTML, CSS and JavaScript, no build step, hosted on
-  GitHub Pages. Your game list lives in your browser's localStorage.
-- **Proxy:** two small [GitHub Pages
-  Functions](https://github.com/features/pages) in `functions/api/` forward
-  requests to Steam and add the CORS headers browsers need:
+- **Frontend:** plain HTML, CSS and JavaScript, no build step. Your game
+  list lives in your browser's localStorage.
+- **Proxy:** a small Worker in `worker.js` forwards requests to Steam and
+  adds the CORS headers browsers need:
   - `/api/search`: Steam store search with prices in the requested region
   - `/api/prices`: current prices for up to 20 app IDs
 - Both responses are briefly cached to be gentle on Steam.
