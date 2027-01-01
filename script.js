@@ -467,7 +467,15 @@ function renderSelection() {
   // List view: show the combined value of everything listed (priced games only)
   const games = [...selected.values()];
   const priced = games.filter((g) => typeof g.price === "number");
-  if (priced.length === 0) {
+  if (games.length === 0) {
+    // Empty list: zero in the current region's currency.
+    btLabel.textContent = "List total";
+    btAmount.textContent = formatPrice(0, regionCurrency());
+    btRange.textContent = "";
+    btStatus.textContent = "No games in the list";
+    btStatus.className = "bt-status";
+    bundleTotalEl.hidden = false;
+  } else if (priced.length === 0) {
     bundleTotalEl.hidden = true;
   } else {
     // Total via bundlePool(): one currency only.
@@ -708,6 +716,7 @@ function generate() {
   if (selected.size === 0) {
     resultsEl.innerHTML = "";
     setMessage("Your list is empty. Search for games above and add them first.", true);
+    renderSelection(); // the empty list keeps its zero total visible
     return;
   }
   if (pool.length === 0) {
