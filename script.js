@@ -1,5 +1,5 @@
 /* Steam Bundle Randomizer: live Steam search, random bundles within a price range. */
-/* Search and prices go through functions/api/*; on file:// there is no proxy and search is disabled. */
+/* Search and prices go through /api/*; on file:// there is no proxy and search is disabled. */
 
 /* ===== Config ===== */
 const PROXY_BASE =
@@ -202,7 +202,7 @@ async function runSearch(term) {
     renderSearchResults(data.items || [], term, hidden);
   } catch (err) {
     if (err.name === "AbortError" || seq !== searchSeq) return;
-    searchStatus("Search failed. Is this site deployed with GitHub Pages Functions?");
+    searchStatus("Search failed. Check your connection and try again.");
   }
 }
 
@@ -1127,7 +1127,7 @@ function init() {
 
   if (!PROXY_BASE) {
     setMessage(
-      "Search & live prices need the site to be hosted (GitHub Pages with Functions). Open the deployed version to pick games.",
+      "Search & live prices need the site to be hosted. Open the deployed version to pick games.",
       true
     );
   } else if (selected.size > 0) {
