@@ -166,6 +166,8 @@ async function fetchOneApp(id, cc) {
     initial: po ? po.initial : d.is_free ? 0 : null,
     discount: po ? po.discount_percent : 0,
     currency: po ? po.currency : null,
+    // header_image, capsule_image as fallback.
+    image: d.header_image || d.capsule_image || null,
   };
 }
 
