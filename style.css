@@ -470,6 +470,11 @@ button.confirming:active {
   border-radius: 4px;
 }
 
+/* The hidden attribute wins over display: flex. */
+.bundle-total[hidden] {
+  display: none;
+}
+
 .bt-left {
   display: flex;
   flex-direction: column;
