@@ -1,0 +1,16 @@
+{
+  /* Worker name; must match the project name in the Cloudflare dashboard. */
+  "name": "steam-bundle-randomizer",
+  /* Workers runtime compatibility date. */
+  "compatibility_date": "2026-12-01",
+  /* Entry point: serves /api routes, falls back to static assets. */
+  "main": "./worker.js",
+  "assets": {
+    /* Static site files live at the repository root. */
+    "directory": ".",
+    /* Binding worker.js uses to fetch static files. */
+    "binding": "ASSETS",
+    /* Only /api requests run the Worker before static files. */
+    "run_worker_first": ["/api", "/api/*"]
+  }
+}
