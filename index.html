@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Steam Bundle Randomizer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2366c0f4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='3'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.2' fill='%2366c0f4' stroke='none'/%3E%3Ccircle cx='15.5' cy='8.5' r='1.2' fill='%2366c0f4' stroke='none'/%3E%3Ccircle cx='12' cy='12' r='1.2' fill='%2366c0f4' stroke='none'/%3E%3Ccircle cx='8.5' cy='15.5' r='1.2' fill='%2366c0f4' stroke='none'/%3E%3Ccircle cx='15.5' cy='15.5' r='1.2' fill='%2366c0f4' stroke='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#66c0f4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+        <circle cx="8.5" cy="8.5" r="1.2" fill="#66c0f4" stroke="none"></circle>
+        <circle cx="15.5" cy="8.5" r="1.2" fill="#66c0f4" stroke="none"></circle>
+        <circle cx="12" cy="12" r="1.2" fill="#66c0f4" stroke="none"></circle>
+        <circle cx="8.5" cy="15.5" r="1.2" fill="#66c0f4" stroke="none"></circle>
+        <circle cx="15.5" cy="15.5" r="1.2" fill="#66c0f4" stroke="none"></circle>
+      </svg>
+      Steam Bundle Randomizer
+    </h1>
+    <p class="subtitle">Search Steam, build your own list of games, set a price range and get a random bundle whose <strong>total price</strong> stays within your range.</p>
+  </header>
+
+  <main>
+    <section class="panel" aria-label="Pick your games">
+      <h2 class="panel-title">Pick your games</h2>
+
+      <div class="picker-row">
+        <div class="field search-field">
+          <label for="searchInput">Search Steam <span class="hint">(any paid item on Steam)</span></label>
+          <div class="search-wrap" id="searchWrap">
+            <input type="text" id="searchInput" placeholder="e.g. Atlyss, Celeste, Cassette Beasts…" autocomplete="off" spellcheck="false"
+              title="Search any paid item on Steam: games, DLC, soundtracks, hardware and more. Results without a price are hidden automatically. Click a result to add it, click it again to remove it, or press Enter to quick-add the top result you don't have yet.">
+            <div id="searchResults" class="search-results" hidden></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="regionSelect">Region / currency</label>
+          <select id="regionSelect"
+            title="Sets the country used for prices. Search results, prices and bundles all use this region's currency. Changing it refreshes your saved games' prices."></select>
+        </div>
+      </div>
+
+      <div class="selection-bar">
+        <span id="selectionCount" class="selection-count">No games selected</span>
+        <span class="spacer"></span>
+        <button id="importBtn" class="secondary" type="button"
+          title="Load a game list from a JSON file exported from this site. Imported games are merged into your list and their prices are refreshed.">Import</button>
+        <button id="exportBtn" class="secondary" type="button"
+          title="Download your current game list as a JSON file you can share or import later.">Export</button>
+        <button id="refreshBtn" class="secondary" type="button"
+          title="Re-fetch the current prices for the games in your list.">Refresh prices</button>
+        <button id="clearBtn" class="secondary" type="button"
+          title="Remove all games from your list. This cannot be undone. Click twice to confirm.">Clear list</button>
+        <input type="file" id="importFile" accept=".json,application/json" hidden>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Bundle settings">
+      <h2 class="panel-title">Bundle settings</h2>
+
+      <div class="controls-grid">
+        <div class="field">
+          <label for="minPrice">Minimum price <span class="hint">(empty = 0)</span></label>
+          <input type="number" id="minPrice" min="0" step="0.5" placeholder="Any"
+            title="The lowest bundle total you're happy with. The generator tries to reach at least this amount; leave empty for no lower limit.">
+        </div>
+
+        <div class="field">
+          <label for="maxPrice">Maximum price <span class="hint">(empty = any)</span></label>
+          <input type="number" id="maxPrice" min="0" step="0.5" placeholder="Any"
+            title="The bundle total will never exceed this. Leave empty for no upper limit.">
+        </div>
+
+        <div class="field">
+          <label for="bias">Target Price <span class="hint">(empty = none)</span></label>
+          <input type="number" id="bias" min="0" step="0.5" placeholder="No target"
+            title="The exact bundle total the generator aims to reach, in your selected currency (same as the min and max price fields). Leave empty for no target; the bundle will just stay within your range.">
+        </div>
+
+        <div class="field">
+          <label for="minCount">Minimum games <span class="hint">(empty = 1)</span></label>
+          <input type="number" id="minCount" min="1" step="1" placeholder="Any"
+            title="The fewest games allowed in the bundle. Leave empty for a minimum of 1.">
+        </div>
+
+        <div class="field">
+          <label for="count">Games to pick <span class="hint">(empty = all)</span></label>
+          <input type="number" id="count" min="1" step="1" placeholder="All"
+            title="The maximum number of games allowed in the bundle. Leave empty to allow any number.">
+        </div>
+
+        <span id="biasPreview" class="bias-preview" aria-live="polite"></span>
+
+        <div class="field buttons">
+          <button id="generateBtn" class="primary" type="button"
+            title="Pick a random combination of your selected games whose total price fits your range.">Generate random list</button>
+          <button id="resetBtn" class="secondary" type="button"
+            title="Clear the price range fields and show your selected games again. Your list is kept. Click twice to confirm.">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Your bundle">
+      <h2 class="panel-title">Your bundle</h2>
+
+      <div id="resultsBar" class="results-bar" hidden>
+        <button id="showAllBtn" class="secondary" type="button"
+          title="Show every game in your list again. The generated bundle view is replaced, but your list is kept.">Show all games</button>
+      </div>
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+      <div id="bundleTotal" class="bundle-total" hidden>
+        <div class="bt-left">
+          <span id="btLabel" class="bt-label">Bundle total</span>
+          <span id="btAmount" class="bt-amount"></span>
+        </div>
+        <div class="bt-right">
+          <span id="btStatus" class="bt-status"
+            title="Sanity check on your settings: flags conflicts like a minimum above the maximum, an aim above the maximum, or a minimum your list cannot reach."></span>
+          <span id="btRange" class="bt-range"></span>
+        </div>
+      </div>
+      <div id="results" class="results" aria-label="Selected games"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Unofficial tool. Not affiliated with, endorsed by, or associated with Valve Corporation. Steam is a trademark of Valve Corporation.</p>
+    <a href="https://github.com/God-Empress-Admos/steam-bundle-randomizer" target="_blank" rel="noopener">View on GitHub</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
